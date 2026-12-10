@@ -1,6 +1,6 @@
 ---
 - name: Configure and deploy devops VM
-  hosts: vm
+  hosts: all
   become: true
   roles:
     - base
