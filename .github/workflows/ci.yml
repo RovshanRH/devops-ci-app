@@ -141,11 +141,11 @@ jobs:
         working-directory: ansible
         run: |
           ansible-playbook site.yml \
-            -i "${VM_HOST}," \
-            -e "app_tag=${GITHUB_SHA}" \
-            -u student \
-            --private-key ~/.ssh/devops_vm \
-            -e "ansible_python_interpreter=/usr/bin/python3.14"
+          -i "${VM_HOST}," \
+          -e "app_tag=${GITHUB_SHA}" \
+          -e "ansible_become_exe=/usr/bin/sudo.ws" \
+          -u student \
+          --private-key ~/.ssh/devops_vm
 
       - name: Check through Nginx
         run: |
