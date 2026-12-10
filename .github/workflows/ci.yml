@@ -139,8 +139,8 @@ jobs:
 
       - name: Deploy with Ansible
         working-directory: ansible
-        # env:
-        #   ANSIBLE_BECOME_PASS: ${{ secrets.SUDO_PASSWORD }}
+        env:
+          ANSIBLE_BECOME_PASS: ${{ secrets.SUDO_PASSWORD }}
         run: |
           ansible-playbook site.yml \
             -i "${VM_HOST}," \
