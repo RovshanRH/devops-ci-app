@@ -142,7 +142,10 @@ jobs:
         run: |
           ansible-playbook site.yml \
             -i "${VM_HOST}," \
-            -e "app_tag=${GITHUB_SHA}"
+            -e "app_tag=${GITHUB_SHA}" \
+            -u student \
+            --private-key ~/.ssh/devops_vm \
+            -e "ansible_python_interpreter=/usr/bin/python3.14"
 
       - name: Check through Nginx
         run: |
